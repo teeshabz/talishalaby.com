@@ -1,0 +1,186 @@
+/* tali shalaby — site styles
+   one stylesheet for every page. mobile layout lives in the @media block at the bottom. */
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#111;font-family:'Inter',system-ui,sans-serif}
+a{color:#111;text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-color:#111}
+img,video{display:block}
+button{font:inherit}
+
+.page{min-height:100vh;display:flex;flex-direction:column}
+
+/* ---------- header ---------- */
+.site-header{width:100%;max-width:1120px;margin:0 auto;padding:40px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+.globe{display:block;width:52px;height:52px;background:url(/assets/img/globe-sprite.png) no-repeat 0 0;background-size:2496px 52px}
+.wordmark{font-family:'Silkscreen',monospace;font-size:15px;line-height:.95;font-weight:700}
+.cv{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:13px}
+
+/* ---------- footer ---------- */
+.site-footer{border-top:1px solid #eee}
+.site-footer .in{max-width:1120px;margin:0 auto;padding:20px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#666}
+.site-footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.home-page .site-footer .in{color:#111}
+
+/* ---------- small window buttons ---------- */
+.tb{all:unset;cursor:pointer;width:18px;height:16px;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;font-size:10px;line-height:1;color:#fff;text-decoration:none;box-sizing:border-box}
+.tb:hover{background:#333}
+.tb:active{background:#fff;color:#111}
+.tb:focus-visible,.shotb:focus-visible,.shot:focus-visible{outline:2px solid #1a4fd6;outline-offset:2px}
+.shotb,.shot{all:unset;cursor:pointer;display:block;width:100%}
+.shotb:active,.shot:active{transform:translate(1px,1px)}
+
+/* ---------- home ---------- */
+.home{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:72px 40px;display:grid;grid-template-columns:340px minmax(0,600px);grid-template-rows:auto 1fr;grid-template-areas:"photo intro" "photo folders";column-gap:72px;row-gap:36px;align-items:start}
+.home-photo{grid-area:photo}
+.intro{grid-area:intro;display:flex;flex-direction:column;gap:20px}
+.intro h1{margin:0;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.intro p{margin:0;font-size:17px;line-height:1.65}
+.ltr{display:inline-block;white-space:pre;animation:rise .42s ease-out both}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}65%{opacity:1;transform:translateY(-2px)}100%{opacity:1;transform:translateY(0)}}
+
+.stack{position:relative;width:340px;max-width:100%;padding:0 12px 12px 0}
+.stack .back2,.stack .back1{position:absolute;border:2px solid #111;background:#fff;transition:transform .15s ease}
+.stack .back2{left:12px;top:12px;right:0;bottom:0}
+.stack .back1{left:6px;top:6px;right:6px;bottom:6px}
+.stack:hover .back1{transform:translate(2px,2px)}
+.stack:hover .back2{transform:translate(4px,4px)}
+.pwin{position:relative;border:2px solid #111;background:#fff}
+.pbar{display:flex;justify-content:space-between;align-items:center;padding:5px 6px 5px 8px;background:#111;color:#fff;font-family:'JetBrains Mono',monospace;font-size:12px}
+.pbar .btns{display:flex;gap:4px}
+.pimg{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#1a1a1a}
+
+.folders{grid-area:folders;display:flex;gap:12px;margin-left:-12px}
+.folder{display:flex;flex-direction:column;align-items:center;gap:8px;width:108px;padding:8px 4px;text-decoration:none;color:#111;outline:none;-webkit-tap-highlight-color:transparent}
+.ficon{width:64px;height:52px;flex:none;transition:transform .1s cubic-bezier(.3,1.6,.5,1)}
+.folder:hover .ficon{transform:translateY(-2px)}
+.folder:hover .flabel{outline:1px dotted #111;outline-offset:1px}
+.folder:active .ficon{transform:translateY(2px);filter:brightness(.82)}
+.folder:focus .flabel,.folder:active .flabel{background:#1a4fd6;color:#fff;outline:1px dotted #fff}
+.folder:focus .ficon{filter:brightness(.88) saturate(1.2)}
+.folder:focus-visible .flabel{outline:2px solid #1a4fd6;outline-offset:2px}
+.flabel{font-size:14px;line-height:1.3;text-align:center;padding:1px 4px}
+.mbr{display:none}
+
+/* ---------- inner pages: window ---------- */
+.inner{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:48px 40px 72px;display:flex;flex-direction:column;gap:20px}
+.crumb{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;color:#666}
+.crumb a{color:#666}
+.win-wrap{position:relative;padding:0 8px 8px 0}
+.win-shadow{position:absolute;left:8px;top:8px;right:0;bottom:0;background:#111}
+.window{position:relative;border:2px solid #111;background:#fff}
+.titlebar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 6px 10px;background:#111;color:#fff;font-family:'JetBrains Mono',monospace;font-size:12px;min-height:30px}
+.back{all:unset;cursor:pointer;display:none;align-items:center;gap:6px;padding:1px 6px 1px 4px;border:1.5px solid #fff;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:14px;color:#fff}
+.back:active{background:#fff;color:#111}
+.wbody{display:flex;height:600px}
+.wlist,.wpanel{height:100%;overflow-y:auto}
+.wlist{flex:0 0 260px;border-right:2px solid #111;padding:14px 0 20px}
+.wpanel{flex:1;min-width:0;padding:32px 64px 56px}
+.wbar{display:flex;justify-content:flex-end;padding:7px 12px;border-top:2px solid #111;background:#f6f6f4;font-family:'JetBrains Mono',monospace;font-size:12px;color:#333}
+
+.group{padding:8px 0 6px}
+.ghead{display:flex;align-items:center;gap:10px;padding:4px 12px;font-size:15px;font-weight:600}
+.glabel{padding:4px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#666}
+.row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px 7px 34px;font-size:15px;line-height:1.3;-webkit-tap-highlight-color:transparent}
+.labelled .row{padding-left:22px}
+.row:hover .rl{outline:1px dotted #111;outline-offset:1px}
+.row:active{transform:translateY(1px)}
+.row:focus-visible{outline:2px solid #1a4fd6;outline-offset:-2px}
+.row svg{flex:none}
+.rl{padding:1px 4px}
+.row.sel .rl{background:#1a4fd6;color:#fff;outline:1px dotted #fff;outline-offset:-1px}
+.soon{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 22px;font-size:15px;line-height:1.3;color:#bbb}
+.soon span{padding:1px 4px}
+
+.entry{display:flex;flex-direction:column;gap:20px}
+.entry[hidden]{display:none}
+.entry p{margin:0;font-size:15px;line-height:1.75;color:#222;max-width:540px}
+.entry figure{margin:0;max-width:430px;border:2px solid #111}
+.sheet-in{animation:sheetIn .18s ease-out both}
+@keyframes sheetIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+.carousel .slide{display:none}
+.carousel .slide.on{display:block}
+.cnav{display:flex;align-items:center;gap:8px}
+.cnav .clabel{color:#aaa}
+.m-only{display:none}
+
+/* scrollbars inside the window */
+.wlist::-webkit-scrollbar,.wpanel::-webkit-scrollbar{width:16px}
+.wlist::-webkit-scrollbar-track,.wpanel::-webkit-scrollbar-track{background:#f0f0ee;border-left:2px solid #111}
+.wlist::-webkit-scrollbar-thumb,.wpanel::-webkit-scrollbar-thumb{background:#fff;border:2px solid #111;border-right:0;box-shadow:inset -2px -2px 0 #c8c8c8}
+
+/* ---------- media & writing: phone ---------- */
+.phone{display:block;flex:none;width:210px;aspect-ratio:9/18.5;border:2px solid #111;border-radius:30px;padding:10px;background:#fff;box-shadow:6px 6px 0 #111;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease}
+.phone:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #111}
+.phone:active{transform:translate(3px,3px);box-shadow:3px 3px 0 #111}
+.screen{height:100%;border:1.5px solid #111;border-radius:20px;overflow:hidden}
+.screen img{width:100%;height:100%;object-fit:cover;object-position:top}
+
+/* ---------- the little guy on the fun page ---------- */
+.peek{position:absolute;right:150px;bottom:100%;width:50px;height:30px;overflow:hidden;pointer-events:none}
+.head{position:absolute;left:3px;bottom:-14px;width:44px;height:44px;background:#fff;border:2px solid #111;border-bottom:0;border-radius:22px 22px 0 0;transform:translateY(100%);animation:peekLife 7.5s linear 8s both}
+.eye{position:absolute;top:9px;width:14px;height:14px;background:#fff;border:2px solid #111;border-radius:50%;overflow:hidden;animation:blink 4.5s 9.2s infinite}
+.eye.l{left:6px}.eye.r{right:6px}
+.pupil{position:absolute;top:2px;left:2px;width:6px;height:6px;background:#111;border-radius:50%;animation:look 4s ease-in-out 8.6s infinite both}
+.bubble{position:absolute;right:78px;bottom:calc(100% + 30px);padding:4px 7px;background:#fff;border:2px solid #111;font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.3;white-space:nowrap;opacity:0;transform-origin:0 100%;animation:bubbleLife 5.2s linear 8.6s both;pointer-events:none}
+.bubble::before,.bubble::after{content:'';position:absolute;width:0;height:0;border-style:solid}
+.bubble::before{left:6px;bottom:-11px;border-width:11px 9px 0 0;border-color:#111 transparent transparent transparent}
+.bubble::after{left:8px;bottom:-6px;border-width:6px 5px 0 0;border-color:#fff transparent transparent transparent}
+@keyframes peekLife{0%{transform:translateY(100%);animation-timing-function:cubic-bezier(.3,1.5,.5,1)}6%{transform:translateY(0)}80%{transform:translateY(0);animation-timing-function:cubic-bezier(.5,0,.6,1)}100%{transform:translateY(100%)}}
+@keyframes bubbleLife{0%{opacity:0;transform:scale(.6);animation-timing-function:ease-out}5%{opacity:1;transform:scale(1)}88%{opacity:1;transform:scale(1);animation-timing-function:ease-in}100%{opacity:0;transform:scale(.9)}}
+@keyframes look{0%,44%{transform:translateX(-3px)}50%,94%{transform:translateX(3px)}100%{transform:translateX(-3px)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+
+@media (prefers-reduced-motion: reduce){
+  .ltr,.sheet-in{animation:none}
+  .head{animation:none;transform:translateY(100%)}
+  .pupil,.eye{animation:none}
+  .bubble{animation:none;opacity:0}
+}
+
+/* =========================================================
+   phone layout
+   ========================================================= */
+@media (max-width: 760px){
+  .site-header{padding:20px 16px 0}
+  .site-footer .in{padding:20px 16px 28px;gap:10px 20px}
+  .site-footer .links{gap:8px 20px}
+
+  /* home: small photo window with the folders stacked beside it */
+  .home{padding:24px 16px 40px;grid-template-columns:192px minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:"photo folders" "intro intro";column-gap:10px;row-gap:22px}
+  .stack{width:100%;padding:0 8px 8px 0}
+  .stack .back2{left:8px;top:8px}
+  .stack .back1{left:4px;top:4px;right:4px;bottom:4px}
+  .pbar{padding:4px}
+  .pbar .pfile{visibility:hidden}
+  .folders{flex-direction:column;justify-content:space-between;align-self:stretch;gap:10px;margin:0;padding:2px 0 10px}
+  .folder{width:auto;gap:6px;padding:4px 2px}
+  .ficon{width:46px;height:37px}
+  .flabel{font-size:13px}
+  .mbr{display:inline}
+  .intro{gap:16px}
+  .intro h1{font-size:26px}
+  .intro p{font-size:16px}
+
+  /* inner pages: list first, tap into an entry */
+  .inner{padding:24px 16px 40px;gap:16px}
+  .wbody{height:auto;display:block}
+  .wlist,.wpanel{height:auto;overflow:visible}
+  .wlist{border-right:0;padding:10px 0 14px}
+  .wpanel{padding:24px 18px 32px}
+  .row{padding-top:10px;padding-bottom:10px}
+  .row.sel .rl{background:none;color:inherit;outline:none}
+  .window:not(.single)[data-view="list"] .wpanel{display:none}
+  .window:not(.single)[data-view="entry"] .wlist{display:none}
+  .window:not(.single)[data-view="entry"] .wtitle{display:none}
+  .window:not(.single)[data-view="entry"] .back{display:flex}
+  .window.single .wlist{display:none}
+  .m-only{display:flex}
+  .entry .stack-m{flex-direction:column}
+  .window.single .entry > div{flex-direction:column !important;align-items:stretch !important}
+  .phone{width:220px;align-self:center}
+  .peek{right:120px}
+  .bubble{right:30px}
+}
