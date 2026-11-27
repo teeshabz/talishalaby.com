@@ -12,10 +12,10 @@ button{font:inherit}
 .page{min-height:100vh;display:flex;flex-direction:column}
 
 /* ---------- header ---------- */
-.site-header{width:100%;max-width:1120px;margin:0 auto;padding:40px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.site-header{width:100%;max-width:1120px;margin:0 auto;padding:24px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none}
-.globe{display:block;width:52px;height:52px;background:url(/assets/img/globe-sprite.png) no-repeat 0 0;background-size:2496px 52px}
-.wordmark{font-family:'Silkscreen',monospace;font-size:15px;line-height:.95;font-weight:700}
+.globe{display:block;width:40px;height:40px;background:url(/assets/img/globe-sprite.png) no-repeat 0 0;background-size:1920px 40px}
+.wordmark{font-family:'Silkscreen',monospace;font-size:12px;line-height:.95;font-weight:700}
 .cv{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:13px}
 
 /* ---------- footer ---------- */
@@ -65,7 +65,7 @@ button{font:inherit}
 .mbr{display:none}
 
 /* ---------- inner pages: window ---------- */
-.inner{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:48px 40px 72px;display:flex;flex-direction:column;gap:20px}
+.inner{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:28px 40px 48px;display:flex;flex-direction:column;gap:16px}
 .crumb{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;color:#666}
 .crumb a{color:#666}
 .win-wrap{position:relative;padding:0 8px 8px 0}
@@ -74,7 +74,8 @@ button{font:inherit}
 .titlebar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 6px 10px;background:#111;color:#fff;font-family:'JetBrains Mono',monospace;font-size:12px;min-height:30px}
 .back{all:unset;cursor:pointer;display:none;align-items:center;gap:6px;padding:1px 6px 1px 4px;border:1.5px solid #fff;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:14px;color:#fff}
 .back:active{background:#fff;color:#111}
-.wbody{display:flex;height:600px}
+/* window fills the screen: 600px max, shrinks on short laptop screens so nothing is cut off */
+.wbody{display:flex;height:600px;height:clamp(380px,calc(100vh - 230px),600px)}
 .wlist,.wpanel{height:100%;overflow-y:auto}
 .wlist{flex:0 0 260px;border-right:2px solid #111;padding:14px 0 20px}
 .wpanel{flex:1;min-width:0;padding:32px 64px 56px}

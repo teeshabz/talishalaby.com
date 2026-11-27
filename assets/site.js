@@ -41,7 +41,7 @@
           if (t0 === null) t0 = t;
           var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
           var f = p < 1 ? Math.floor(e * N) % N : 0;
-          globe.style.backgroundPosition = '-' + (f * 52) + 'px 0';
+          globe.style.backgroundPosition = '-' + (f * globe.offsetWidth) + 'px 0';
           if (p < 1) requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
