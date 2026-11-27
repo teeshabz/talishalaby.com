@@ -16,7 +16,13 @@ button{font:inherit}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none}
 .globe{display:block;width:40px;height:40px;background:url(/assets/img/globe-sprite.png) no-repeat 0 0;background-size:1920px 40px}
 .wordmark{font-family:'Silkscreen',monospace;font-size:12px;line-height:.95;font-weight:700}
-.cv{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:13px}
+.topnav{display:flex;gap:22px;font-family:'JetBrains Mono',monospace;font-size:13px}
+.topnav a{color:#999;text-decoration:none}
+.topnav a:hover{color:#111}
+.topnav a[aria-current="page"]{color:#111}
+.cvgroup{margin-top:6px;padding-top:10px;border-top:1px dashed #ccc}
+.cvrow{color:#111;text-decoration:none}
+.cvrow .dl{margin-left:-2px}
 
 /* ---------- footer ---------- */
 .site-footer{border-top:1px solid #eee}
@@ -146,6 +152,7 @@ button{font:inherit}
    ========================================================= */
 @media (max-width: 760px){
   .site-header{padding:20px 16px 0}
+  .topnav{gap:14px;font-size:12px}
   .site-footer .in{padding:20px 16px 28px;gap:10px 20px}
   .site-footer .links{gap:8px 20px}
 
@@ -185,3 +192,4 @@ button{font:inherit}
   .peek{right:120px}
   .bubble{right:30px}
 }
+@media (max-width: 400px){.topnav{gap:10px;font-size:11px}}
