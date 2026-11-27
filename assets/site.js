@@ -30,6 +30,23 @@
     el.addEventListener('pointerdown', click);
   });
 
+  /* ---------- email me: open mail and copy the address ---------- */
+  var mail = document.querySelector('.mailme');
+  if (mail) {
+    var tip = mail.querySelector('.mtip'), tipT = null;
+    mail.addEventListener('click', function () {
+      var addr = mail.getAttribute('data-email');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(function () {
+          tip.textContent = 'copied ' + addr + ' ✓';
+          tip.classList.add('on');
+          clearTimeout(tipT);
+          tipT = setTimeout(function () { tip.classList.remove('on'); }, 2200);
+        }, function () {});
+      }
+    });
+  }
+
   /* ---------- globe: spins once when the home page loads ---------- */
   var globe = document.querySelector('.globe[data-spin]');
   if (globe && !reduceMotion) {
