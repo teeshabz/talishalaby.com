@@ -32,14 +32,14 @@ button{font:inherit}
 
 /* ---------- footer ---------- */
 .site-footer{border-top:1px solid #eee}
-.site-footer .in{max-width:1120px;margin:0 auto;padding:20px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#666}
+.site-footer .in{max-width:1120px;margin:0 auto;padding:20px 40px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px 24px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#666}
 .site-footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
 .home-page .site-footer .in{color:#111}
 /* email me: last item in the top nav. opens mail and copies the address (mailto does nothing on laptops with no mail app) */
 .topnav{align-items:center}
 .ndiv{width:1px;height:14px;background:#ccc}
-.topnav a.mailme{position:relative;display:inline-flex;align-items:center;gap:7px;color:#111}
-.topnav a.mailme:hover .mtext{text-decoration:underline;text-decoration-color:#111;text-underline-offset:4px}
+.topnav a.mailme{position:relative;display:inline-flex;align-items:center;gap:7px;color:#999}
+.topnav a.mailme:hover{color:#111}
 .mailme .env{flex:none}
 .mtip{position:absolute;right:0;top:calc(100% + 10px);padding:3px 7px;background:#111;color:#fff;font-size:11px;white-space:nowrap;opacity:0;transform:translateY(-3px);transition:opacity .15s ease,transform .15s ease;pointer-events:none;z-index:5}
 .mtip.on{opacity:1;transform:none}
