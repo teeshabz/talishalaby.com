@@ -210,4 +210,3 @@ button{font:inherit}
   .bubble{right:130px}
 }
 @media (max-width: 400px){.topnav{gap:10px;font-size:11px}}
-@media (max-width: 480px){.topnav .mtext{display:none}}
