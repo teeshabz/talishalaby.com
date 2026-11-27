@@ -38,14 +38,12 @@ button{font:inherit}
 /* email me: the main way to get in touch. opens mail and copies the address (mailto does nothing on laptops with no mail app) */
 .mailme{position:relative;display:inline-flex;align-items:center;gap:9px;padding:7px 13px 7px 11px;border:1.5px solid #111;background:#fff;box-shadow:3px 3px 0 #111;color:#111;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:13px;transition:transform .1s ease,box-shadow .1s ease}
 .mailme .env{overflow:visible;color:#111}
-.mailme .flap{transform-origin:9px 3px;transition:transform .2s ease}
 .mailme:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #111}
-.mailme:hover .flap{transform:scaleY(-1)}
 .mailme:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
 .mailme:focus-visible{outline:2px solid #1a4fd6;outline-offset:3px}
 .mtip{position:absolute;left:0;bottom:calc(100% + 8px);padding:3px 7px;background:#111;color:#fff;font-size:11px;white-space:nowrap;opacity:0;transform:translateY(3px);transition:opacity .15s ease,transform .15s ease;pointer-events:none}
 .mtip.on{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){.mailme,.mailme .flap,.mtip{transition:none}}
+@media (prefers-reduced-motion: reduce){.mailme,.mtip{transition:none}}
 
 /* ---------- small window buttons ---------- */
 .tb{all:unset;cursor:pointer;width:18px;height:16px;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;font-size:10px;line-height:1;color:#fff;text-decoration:none;box-sizing:border-box}
