@@ -20,9 +20,14 @@ button{font:inherit}
 .topnav a{color:#999;text-decoration:none}
 .topnav a:hover{color:#111}
 .topnav a[aria-current="page"]{color:#111}
-.cvgroup{margin-top:6px;padding-top:10px;border-top:1px dashed #ccc}
-.cvrow{color:#111;text-decoration:none}
-.cvrow .dl{margin-left:-2px}
+/* cv.pdf: its own little button, pinned to the bottom of the list column */
+.wlist{display:flex;flex-direction:column}
+.wlist .cvgroup{margin-top:auto;padding:16px 16px 0}
+.cvrow.row{width:auto;justify-content:space-between;padding:9px 12px;border:2px solid #111;background:#fff;box-shadow:3px 3px 0 #111;font-family:'JetBrains Mono',monospace;font-size:13px;color:#111;text-decoration:none;transition:transform .1s ease,box-shadow .1s ease}
+.cvrow .cvname{display:flex;align-items:center;gap:10px}
+.cvrow:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #111}
+.cvrow:hover .rl{outline:none}
+.cvrow:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
 
 /* ---------- footer ---------- */
 .site-footer{border-top:1px solid #eee}
@@ -153,6 +158,7 @@ button{font:inherit}
 @media (max-width: 760px){
   .site-header{padding:20px 16px 0}
   .topnav{gap:14px;font-size:12px}
+  .wlist .cvgroup{margin-top:20px;padding:0 16px 4px}
   .site-footer .in{padding:20px 16px 28px;gap:10px 20px}
   .site-footer .links{gap:8px 20px}
 
